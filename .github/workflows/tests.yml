@@ -1,7 +1,6 @@
 name: tests
 on:
   push:
-    branches-ignore: ['maintenance/artifacts-20261230']
   pull_request:
 permissions:
   contents: read
