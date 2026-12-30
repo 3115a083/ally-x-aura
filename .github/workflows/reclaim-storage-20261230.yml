@@ -1,0 +1,21 @@
+name: Reclaim old CI storage
+on:
+  push:
+    branches: ['maintenance/artifacts-20261230']
+permissions:
+  actions: write
+jobs:
+  prune:
+    if: github.repository == '3115a083/ally-x-aura' && github.actor == '3115a083'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Remove approved historical artifact IDs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for id in 14241670112 14241495390 14239354419; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --silent
+            sleep 1
+          done
